@@ -1,1 +1,1 @@
-"""EnfoldAI Scam Studio package."""
+"""SatarkAI Scam Studio package."""

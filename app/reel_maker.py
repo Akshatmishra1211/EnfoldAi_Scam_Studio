@@ -261,7 +261,7 @@ body {{
   <div>
     <div class="progress-track"><div class="progress-fill"></div></div>
     <div class="top-row">
-      <div class="brand"><span class="dot"></span>EnfoldAI</div>
+      <div class="brand"><span class="dot"></span>SatarkAI • EnfoldAI</div>
       <div class="lang-chip">{html.escape(analysis.language_name)} • {scene_idx + 1}/{total_scenes}</div>
     </div>
   </div>
@@ -277,7 +277,7 @@ body {{
     <div class="caption-box">
       <div class="caption-text">{html.escape(caption_text)}</div>
     </div>
-    <div class="sub-footer">EnfoldAI • 1930 • cybercrime.gov.in • Chakshu</div>
+    <div class="sub-footer">SatarkAI • EnfoldAI • 1930 • cybercrime.gov.in • Chakshu</div>
   </div>
 </body>
 </html>"""
@@ -445,7 +445,7 @@ def render_reel(analysis: AnalysisResult, output_dir: str) -> Dict:
     reel_alt_path = os.path.join(reel_dir, "alt_text.txt")
     with open(reel_alt_path, "w", encoding="utf-8") as f:
         f.write(
-            f"EnfoldAI 9:16 Scam Awareness Reel ({round(total_dur, 1)}s, {analysis.language_name}). "
+            f"SatarkAI (EnfoldAI) 9:16 Scam Awareness Reel ({round(total_dur, 1)}s, {analysis.language_name}). "
             f"Scam: {analysis.scam_type}. Transcript: {' '.join(lines)}"
         )
 

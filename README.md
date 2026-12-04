@@ -1,10 +1,10 @@
-# EnfoldAI — Scam Studio
+# SatarkAI — Scam Studio
 
 **Make the warning travel as fast as the scam.**
 
-EnfoldAI Scam Studio turns any Indian scam message, screenshot, call recording/voice note, news article, or police/RBI advisory into **shareable, accessible scam warnings** in **Hindi, English, Tamil, Telugu, Marathi, and Bengali** — with **zero manual editing**.
+SatarkAI Scam Studio turns any Indian scam message, screenshot, call recording/voice note, news article, or police/RBI advisory into **shareable, accessible scam warnings** in **Hindi, English, Tamil, Telugu, Marathi, and Bengali** — with **zero manual editing**.
 
-Every generated asset carries the **EnfoldAI** mark, uses pictures-first layouts with high contrast and non-color-only cues (icons, borders, shapes), keeps file sizes small for budget phones, and links **only to official sources**: `1930`, `cybercrime.gov.in`, and **Chakshu on Sanchar Saathi** (`sancharsaathi.gov.in`).
+Every generated asset carries the **SatarkAI • EnfoldAI** mark, uses pictures-first layouts with high contrast and non-color-only cues (icons, borders, shapes), keeps file sizes small for budget phones, and links **only to official sources**: `1930`, `cybercrime.gov.in`, and **Chakshu on Sanchar Saathi** (`sancharsaathi.gov.in`).
 
 ---
 
@@ -39,7 +39,7 @@ From any input, the studio identifies:
 - **Automatic PII Redaction**: Strips personal names, mobile numbers (while preserving `1930`), UPI IDs, Aadhaar/PAN/IFSC/bank account numbers, and personal emails.
 - **Link Defanging**: Converts suspicious links to `hxxp://fake-sbi[.]in` while preserving official `.gov.in` portals.
 - **QR & Face Blurring**: Automatically detects and pixelates QR codes and faces in uploaded images.
-- **No Real Logos or Faces**: Uses original geometric vector illustrations (`EnfoldAI` badge only).
+- **No Real Logos or Faces**: Uses original geometric vector illustrations (`SatarkAI • EnfoldAI` badge only).
 - **Indic Script Fidelity**: Renders all HTML/CSS templates through headless Chromium (HarfBuzz + `Nirmala UI` / Noto Sans) so Devanagari, Tamil, Telugu, and Bengali matras and ligatures render cleanly without broken glyphs.
 - **Accessibility**: Alt text generated for every slide, poster, and reel (`alt_text.json`, `alt_text.txt`, `captions.srt`); never relies on red vs. green alone; zero victim-blaming.
 

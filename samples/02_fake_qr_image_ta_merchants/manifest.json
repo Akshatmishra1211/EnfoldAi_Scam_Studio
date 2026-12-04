@@ -1,7 +1,7 @@
 {
   "job_id": "02_fake_qr_image_ta_merchants",
   "output_dir": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants",
-  "elapsed_seconds": 19.69,
+  "elapsed_seconds": 24.88,
   "analysis": {
     "input_type": "image",
     "scam_key": "upi_qr",
@@ -37,7 +37,7 @@
     ],
     "icon": "qr_trap",
     "nudge": "முதலில் உங்கள் வங்கி செயலியில் சரிபார்க்கவும்.",
-    "extracted_preview": "Unknown Buyer ([PHONE REMOVED])\nOLX Advance Payment Rs 12,000\nScan this QR code and enter your UPI PIN\nto RECEIVE money from [UPI ID REMOVED]\n[Synthetic Demo Input - EnfoldAl]",
+    "extracted_preview": "Unknown Buyer ([PHONE REMOVED])\nOLX Advance Payment Rs 12,000\nScan this QR code and enter your UPI PIN\nto RECEIVE money from [UPI ID REMOVED]\n[Synthetic Demo Input - SatarkAl]",
     "safety_summary": [
       "Removed 2 personal identifier(s)",
       "Blurred 1 scam QR code(s)"
@@ -58,11 +58,11 @@
       "upi pin"
     ]
   },
-  "whatsapp_message": "⚠️ *எச்சரிக்கை • மோசடி: போலி QR & UPI மோசடி*\n\n*பணம் பெற UPI PIN ஒருபோதும் தேவையில்லை!*\n\n*3 எச்சரிக்கை அறிகுறிகள்:*\n• பணம் பெற QR குறியீட்டை ஸ்கேன் செய்யச் சொல்வது\n• கேஷ்பேக் அல்லது ரீபண்டிற்கு UPI PIN கேட்பது\n• தொலைபேசியில் அவசரப்படுத்தி பணம் ஏற்கச் சொல்வது\n\n✅ *உடனே செய்ய வேண்டியது:*\nஉடனே 1930-க்கு அழைக்கவும். cybercrime.gov.in மற்றும் சஞ்சார் சாத்தி சக்ஷுவில் புகார் செய்யவும்.\n\n_முதலில் உங்கள் வங்கி செயலியில் சரிபார்க்கவும்._\n— *EnfoldAI*",
+  "whatsapp_message": "⚠️ *எச்சரிக்கை • மோசடி: போலி QR & UPI மோசடி*\n\n*பணம் பெற UPI PIN ஒருபோதும் தேவையில்லை!*\n\n*3 எச்சரிக்கை அறிகுறிகள்:*\n• பணம் பெற QR குறியீட்டை ஸ்கேன் செய்யச் சொல்வது\n• கேஷ்பேக் அல்லது ரீபண்டிற்கு UPI PIN கேட்பது\n• தொலைபேசியில் அவசரப்படுத்தி பணம் ஏற்கச் சொல்வது\n\n✅ *உடனே செய்ய வேண்டியது:*\nஉடனே 1930-க்கு அழைக்கவும். cybercrime.gov.in மற்றும் சஞ்சார் சாத்தி சக்ஷுவில் புகார் செய்யவும்.\n\n_முதலில் உங்கள் வங்கி செயலியில் சரிபார்க்கவும்._\n— *SatarkAI • EnfoldAI*",
   "outputs": {
     "reel_mp4": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\reel\\reel.mp4",
     "reel_duration_seconds": 25.8,
-    "reel_size_kb": 444.2,
+    "reel_size_kb": 449.0,
     "captions_srt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\reel\\captions.srt",
     "reel_alt_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\reel\\alt_text.txt",
     "carousel_slides": [
@@ -79,37 +79,37 @@
     "alt_texts": [
       {
         "file": "slide_01.png",
-        "alt_text": "EnfoldAI போலி QR & UPI மோசடி slide 1 of 7: பணம் பெற UPI PIN தேவையில்லை!",
+        "alt_text": "SatarkAI (EnfoldAI) போலி QR & UPI மோசடி slide 1 of 7: பணம் பெற UPI PIN தேவையில்லை!",
         "word_count": 5
       },
       {
         "file": "slide_02.png",
-        "alt_text": "EnfoldAI போலி QR & UPI மோசடி slide 2 of 7: இலக்கு: கடைக்காரர்கள், ஆன்லைன் விற்பனையாளர்கள்",
+        "alt_text": "SatarkAI (EnfoldAI) போலி QR & UPI மோசடி slide 2 of 7: இலக்கு: கடைக்காரர்கள், ஆன்லைன் விற்பனையாளர்கள்",
         "word_count": 4
       },
       {
         "file": "slide_03.png",
-        "alt_text": "EnfoldAI போலி QR & UPI மோசடி slide 3 of 7: அறிகுறி: பணம் பெற QR ஸ்கேன் கேட்பது",
+        "alt_text": "SatarkAI (EnfoldAI) போலி QR & UPI மோசடி slide 3 of 7: அறிகுறி: பணம் பெற QR ஸ்கேன் கேட்பது",
         "word_count": 6
       },
       {
         "file": "slide_04.png",
-        "alt_text": "EnfoldAI போலி QR & UPI மோசடி slide 4 of 7: அறிகுறி: ரீபண்டிற்கு UPI PIN கேட்பது",
+        "alt_text": "SatarkAI (EnfoldAI) போலி QR & UPI மோசடி slide 4 of 7: அறிகுறி: ரீபண்டிற்கு UPI PIN கேட்பது",
         "word_count": 5
       },
       {
         "file": "slide_05.png",
-        "alt_text": "EnfoldAI போலி QR & UPI மோசடி slide 5 of 7: அறிகுறி: காலில் அவசரமாக ஏற்கச் சொல்வது",
+        "alt_text": "SatarkAI (EnfoldAI) போலி QR & UPI மோசடி slide 5 of 7: அறிகுறி: காலில் அவசரமாக ஏற்கச் சொல்வது",
         "word_count": 5
       },
       {
         "file": "slide_06.png",
-        "alt_text": "EnfoldAI போலி QR & UPI மோசடி slide 6 of 7: நிராகரியுங்கள். 1930, cybercrime.gov.in, சக்ஷு.",
+        "alt_text": "SatarkAI (EnfoldAI) போலி QR & UPI மோசடி slide 6 of 7: நிராகரியுங்கள். 1930, cybercrime.gov.in, சக்ஷு.",
         "word_count": 4
       },
       {
         "file": "slide_07.png",
-        "alt_text": "EnfoldAI போலி QR & UPI மோசடி slide 7 of 7: முதலில் உங்கள் வங்கி செயலியில் சரிபார்க்கவும்.",
+        "alt_text": "SatarkAI (EnfoldAI) போலி QR & UPI மோசடி slide 7 of 7: முதலில் உங்கள் வங்கி செயலியில் சரிபார்க்கவும்.",
         "word_count": 5
       }
     ],
@@ -118,9 +118,9 @@
     "poster_a4_bw": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\poster\\poster_a4_bw.png",
     "poster_a4_pdf": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\poster\\poster_a4.pdf",
     "poster_alt_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\poster\\alt_text.txt",
-    "poster_alt": "EnfoldAI Scam Awareness Poster (தமிழ், கடைக்காரர்கள் & வணிகர்கள்). Title: போலி QR & UPI மோசடி. Hook: பணம் பெற UPI PIN ஒருபோதும் தேவையில்லை!. Targets: கடைக்காரர்கள், ஆன்லைன் விற்பனையாளர்கள், UPI பயனர்கள். Warning signs: பணம் பெற QR குறியீட்டை ஸ்கேன் செய்யச் சொல்வது; கேஷ்பேக் அல்லது ரீபண்டிற்கு UPI PIN கேட்பது; தொலைபேசியில் அவசரப்படுத்தி பணம் ஏற்கச் சொல்வது. Official help: உடனே 1930-க்கு அழைக்கவும். cybercrime.gov.in மற்றும் சஞ்சார் சாத்தி சக்ஷுவில் புகார் செய்யவும்.",
+    "poster_alt": "SatarkAI (EnfoldAI) Scam Awareness Poster (தமிழ், கடைக்காரர்கள் & வணிகர்கள்). Title: போலி QR & UPI மோசடி. Hook: பணம் பெற UPI PIN ஒருபோதும் தேவையில்லை!. Targets: கடைக்காரர்கள், ஆன்லைன் விற்பனையாளர்கள், UPI பயனர்கள். Warning signs: பணம் பெற QR குறியீட்டை ஸ்கேன் செய்யச் சொல்வது; கேஷ்பேக் அல்லது ரீபண்டிற்கு UPI PIN கேட்பது; தொலைபேசியில் அவசரப்படுத்தி பணம் ஏற்கச் சொல்வது. Official help: உடனே 1930-க்கு அழைக்கவும். cybercrime.gov.in மற்றும் சஞ்சார் சாத்தி சக்ஷுவில் புகார் செய்யவும்.",
     "sanitized_evidence": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\sanitized_evidence.png",
     "whatsapp_share_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\whatsapp_share.txt",
-    "zip_bundle": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\enfoldai_scam_kit.zip"
+    "zip_bundle": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\02_fake_qr_image_ta_merchants\\satarkai_scam_kit.zip"
   }
 }

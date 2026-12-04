@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EnfoldAI — Scam Studio</title>
+  <title>SatarkAI — Scam Studio</title>
   <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
   <style>
     :root {
@@ -277,7 +277,7 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>EnfoldAI Scam Studio</span>
+        <span>SatarkAI Scam Studio</span>
       </div>
       <div class="helpline-pill">Official Help Only: 1930 • cybercrime.gov.in • Chakshu</div>
     </div>
@@ -650,7 +650,7 @@
         try {
           const resp = await fetch(targetUrl);
           const blob = await resp.blob();
-          const file = new File([blob], targetUrl.endsWith('.mp4') ? 'enfoldai_reel.mp4' : 'enfoldai_poster.png', { type: blob.type });
+          const file = new File([blob], targetUrl.endsWith('.mp4') ? 'satarkai_reel.mp4' : 'satarkai_poster.png', { type: blob.type });
           await navigator.share({
             title: currentResult.analysis.scam_type,
             text: currentResult.whatsapp_message,

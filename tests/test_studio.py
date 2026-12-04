@@ -1,4 +1,4 @@
-"""Automated tests for EnfoldAI Scam Studio safety, word limits, and outputs."""
+"""Automated tests for SatarkAI Scam Studio safety, word limits, and outputs."""
 
 from __future__ import annotations
 

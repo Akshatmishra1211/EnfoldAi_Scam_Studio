@@ -1,4 +1,4 @@
-"""Safety, PII redaction, URL defanging, and image sanitization for EnfoldAI Scam Studio."""
+"""Safety, PII redaction, URL defanging, and image sanitization for SatarkAI Scam Studio."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ NAME_ALLOWLIST = {
     "sir", "madam", "customer", "user", "member", "friend", "citizen", "applicant",
     "india", "indian", "police", "cyber", "crime", "bank", "officer", "inspector",
     "rbi", "cbi", "ed", "ncb", "trai", "sbi", "hdfc", "icici", "axis", "upi",
-    "kyc", "otp", "pan", "aadhaar", "whatsapp", "telegram", "sms", "enfoldai",
+    "kyc", "otp", "pan", "aadhaar", "whatsapp", "telegram", "sms", "enfoldai", "satarkai",
     "chakshu", "sanchar", "saathi", "fedex", "dhl", "customs", "mumbai", "delhi",
     "bengaluru", "chennai", "hyderabad", "kolkata", "pune", "team", "hr", "manager",
     "account", "holder", "victim", "caller", "sender", "support", "helpdesk",

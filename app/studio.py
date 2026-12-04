@@ -1,4 +1,4 @@
-"""End-to-end EnfoldAI Scam Studio pipeline orchestrator."""
+"""End-to-end SatarkAI Scam Studio pipeline orchestrator."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def build_whatsapp_message(analysis: AnalysisResult) -> str:
         f"*{analysis.ui['warning_signs']}:*\n{signs}\n\n"
         f"✅ *{analysis.ui['what_to_do']}:*\n{analysis.what_to_do}\n\n"
         f"_{analysis.nudge}_\n"
-        f"— *EnfoldAI*"
+        f"— *SatarkAI • EnfoldAI*"
     )
 
 
@@ -70,11 +70,11 @@ def generate_studio_package(
         f.write(wa_text)
 
     # Package all generated outputs into a lightweight ZIP for 1-tap download
-    zip_path = os.path.join(out_dir, "enfoldai_scam_kit.zip")
+    zip_path = os.path.join(out_dir, "satarkai_scam_kit.zip")
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for root, _dirs, files in os.walk(out_dir):
             for fname in sorted(files):
-                if fname == "enfoldai_scam_kit.zip":
+                if fname in {"satarkai_scam_kit.zip", "enfoldai_scam_kit.zip"}:
                     continue
                 full_p = os.path.join(root, fname)
                 rel_p = os.path.relpath(full_p, out_dir)

@@ -1,4 +1,4 @@
-"""FastAPI web server for EnfoldAI Scam Studio."""
+"""FastAPI web server for SatarkAI Scam Studio."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 os.makedirs(OUTPUTS_DIR, exist_ok=True)
 os.makedirs(STATIC_DIR, exist_ok=True)
 
-app = FastAPI(title="EnfoldAI Scam Studio", version="1.0.0")
+app = FastAPI(title="SatarkAI Scam Studio", version="1.0.0")
 app.mount("/outputs", StaticFiles(directory=OUTPUTS_DIR), name="outputs")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
@@ -91,7 +91,7 @@ def _to_web_url(abs_or_rel: Optional[str]) -> Optional[str]:
 def index() -> HTMLResponse:
     index_path = os.path.join(STATIC_DIR, "index.html")
     if not os.path.exists(index_path):
-        return HTMLResponse("<h1>EnfoldAI Scam Studio</h1><p>UI loading...</p>")
+        return HTMLResponse("<h1>SatarkAI Scam Studio</h1><p>UI loading...</p>")
     with open(index_path, "r", encoding="utf-8") as f:
         return HTMLResponse(f.read())
 
@@ -191,4 +191,4 @@ def favicon() -> Response:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "studio": "EnfoldAI Scam Studio"}
+    return {"status": "ok", "studio": "SatarkAI Scam Studio"}

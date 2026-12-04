@@ -168,7 +168,7 @@ def fetch_article_text(url: str) -> str:
         resp = requests.get(
             url.strip(),
             timeout=10,
-            headers={"User-Agent": "EnfoldAI-ScamStudio/1.0"},
+            headers={"User-Agent": "SatarkAI-ScamStudio/1.0"},
         )
         resp.raise_for_status()
         html = resp.text
@@ -228,7 +228,7 @@ def _maybe_enrich_with_llm(
     lang_name = SUPPORTED_LANGUAGES[language]["name"]
     aud_label = AUDIENCES[audience]["label"]["en"]
     prompt = (
-        f"You are EnfoldAI Scam Shield. Analyze this sanitized Indian scam input and output JSON ONLY.\n"
+        f"You are SatarkAI (with EnfoldAI) Scam Shield. Analyze this sanitized Indian scam input and output JSON ONLY.\n"
         f"Language: {lang_name} ({language}). Audience: {aud_label}.\n"
         f"Input:\n{sanitized_text[:1500]}\n\n"
         f"Rules:\n"

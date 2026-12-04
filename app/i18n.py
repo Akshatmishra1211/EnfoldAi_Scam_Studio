@@ -174,12 +174,12 @@ UI_LABELS: Dict[str, Dict[str, str]] = {
         "bn": "অবিলম্বে 1930-এ কল করুন। cybercrime.gov.in ও সঞ্চার সাথী চক্ষুতে রিপোর্ট করুন।",
     },
     "brand_tagline": {
-        "en": "EnfoldAI • Scam Shield India",
-        "hi": "EnfoldAI • स्कैम सुरक्षा भारत",
-        "ta": "EnfoldAI • மோசடி பாதுகாப்பு",
-        "te": "EnfoldAI • స్కామ్ రక్షణ",
-        "mr": "EnfoldAI • फसवणूक सुरक्षा",
-        "bn": "EnfoldAI • স্ক্যাম সুরক্ষা",
+        "en": "SatarkAI • EnfoldAI • Scam Shield India",
+        "hi": "SatarkAI • EnfoldAI • स्कैम सुरक्षा भारत",
+        "ta": "SatarkAI • EnfoldAI • மோசடி பாதுகாப்பு",
+        "te": "SatarkAI • EnfoldAI • స్కామ్ రక్షణ",
+        "mr": "SatarkAI • EnfoldAI • फसवणूक सुरक्षा",
+        "bn": "SatarkAI • EnfoldAI • স্ক্যাম সুরক্ষা",
     },
 }
 

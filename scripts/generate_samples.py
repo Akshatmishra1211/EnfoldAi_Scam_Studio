@@ -35,7 +35,7 @@ def _make_synthetic_qr_screenshot(out_path: str) -> None:
 
     qr = qrcode.make("upi://pay?pa=scam-demo@ybl&pn=Demo&am=12000").convert("RGB").resize((420, 420))
     canvas.paste(qr, (200, 300))
-    draw.text((150, 760), "[Synthetic Demo Input - EnfoldAI]", fill="#64748B", font=font_r)
+    draw.text((150, 760), "[Synthetic Demo Input - SatarkAI]", fill="#64748B", font=font_r)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     canvas.save(out_path)
 

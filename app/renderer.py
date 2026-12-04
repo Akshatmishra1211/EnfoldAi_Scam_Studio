@@ -265,7 +265,7 @@ body {{
 </head>
 <body>
   <div class="top-bar">
-    <div class="brand-pill" style="font-size: 28px;"><span class="brand-dot"></span>EnfoldAI</div>
+    <div class="brand-pill" style="font-size: 26px;"><span class="brand-dot"></span>SatarkAI • EnfoldAI</div>
     <div class="slide-num">{index + 1} / {total}</div>
   </div>
   <div class="main-card">
@@ -450,8 +450,8 @@ body {{
       <div class="alert-kicker">▲ {html.escape(analysis.ui['scam_alert'])}</div>
       <div class="scam-title">{html.escape(analysis.scam_type)}</div>
     </div>
-    <div class="brand-pill" style="font-size:{int(24 * scale)}px; padding:{int(10 * scale)}px {int(20 * scale)}px; background:#FFFFFF; color:#0F172A;">
-      <span class="brand-dot" style="width:{int(14 * scale)}px;height:{int(14 * scale)}px;background:{accent};"></span>EnfoldAI
+    <div class="brand-pill" style="font-size:{int(22 * scale)}px; padding:{int(10 * scale)}px {int(20 * scale)}px; background:#FFFFFF; color:#0F172A;">
+      <span class="brand-dot" style="width:{int(14 * scale)}px;height:{int(14 * scale)}px;background:{accent};"></span>SatarkAI • EnfoldAI
     </div>
   </div>
 
@@ -515,7 +515,7 @@ def render_carousel_and_posters(analysis: AnalysisResult, output_dir: str) -> Di
                 alt_texts.append(
                     {
                         "file": os.path.basename(out_png),
-                        "alt_text": f"EnfoldAI {analysis.scam_type} slide {idx + 1} of {total}: {slide_text}",
+                        "alt_text": f"SatarkAI (EnfoldAI) {analysis.scam_type} slide {idx + 1} of {total}: {slide_text}",
                         "word_count": len(slide_text.split()),
                     }
                 )
@@ -573,7 +573,7 @@ def render_carousel_and_posters(analysis: AnalysisResult, output_dir: str) -> Di
 
     poster_alt_path = os.path.join(poster_dir, "alt_text.txt")
     poster_alt = (
-        f"EnfoldAI Scam Awareness Poster ({analysis.language_name}, {analysis.audience_label}). "
+        f"SatarkAI (EnfoldAI) Scam Awareness Poster ({analysis.language_name}, {analysis.audience_label}). "
         f"Title: {analysis.scam_type}. Hook: {analysis.hook}. "
         f"Targets: {analysis.targets}. "
         f"Warning signs: {'; '.join(analysis.warning_signs)}. "
