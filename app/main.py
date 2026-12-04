@@ -15,6 +15,15 @@ from app.i18n import AUDIENCES, SUPPORTED_LANGUAGES
 from app.studio import generate_studio_package
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ENV_PATH = os.path.join(BASE_DIR, ".env")
+if os.path.exists(ENV_PATH):
+    with open(ENV_PATH, "r", encoding="utf-8") as _ef:
+        for _line in _ef:
+            _line = _line.strip()
+            if _line and not _line.startswith("#") and "=" in _line:
+                _k, _v = _line.split("=", 1)
+                os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
 OUTPUTS_DIR = os.path.join(BASE_DIR, "outputs")
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 os.makedirs(OUTPUTS_DIR, exist_ok=True)
@@ -103,7 +112,7 @@ def get_meta() -> dict:
 
 
 @app.post("/api/generate")
-async def generate_endpoint(
+def generate_endpoint(
     input_type: str = Form("text"),
     text: str = Form(""),
     language: str = Form("hi"),

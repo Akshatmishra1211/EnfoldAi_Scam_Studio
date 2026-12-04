@@ -241,12 +241,24 @@ def _maybe_enrich_with_llm(
         f"reel_lines (list of 5 short spoken lines)."
     )
     try:
-        resp = requests.post(
+        endpoints = [
             f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}",
-            json={"contents": [{"parts": [{"text": prompt}]}]},
-            timeout=15,
-        )
-        if resp.status_code != 200:
+            f"https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key={api_key}",
+        ]
+        if api_key.startswith("AQ."):
+            endpoints.reverse()
+
+        resp = None
+        for url in endpoints:
+            r = requests.post(
+                url,
+                json={"contents": [{"role": "user", "parts": [{"text": prompt}]}]},
+                timeout=15,
+            )
+            if r.status_code == 200:
+                resp = r
+                break
+        if resp is None:
             return None
         raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
         match = re.search(r"\{.*\}", raw, re.S)
