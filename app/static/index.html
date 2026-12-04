@@ -31,24 +31,25 @@
       --radius: 16px;
     }
     html[data-theme="dark"] {
-      --bg: #070E1A;
-      --bg-grad: radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14), transparent 45%), radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.10), transparent 42%);
-      --surface: #0F1A2E;
-      --surface-2: #15233D;
+      --bg: #090D16;
+      --bg-grad: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.10), transparent 42%), radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.08), transparent 40%);
+      --surface: #151D2C;
+      --surface-2: #202B3F;
+      --surface-3: #2A3750;
       --heading: #F8FAFC;
       --ink: #E2E8F0;
-      --muted: #94A3B8;
-      --border: #253859;
-      --divider: #1E2E4A;
-      --saffron: #F59E0B;
-      --saffron-soft: rgba(245, 158, 11, 0.15);
-      --saffron-ink: #FCD34D;
-      --blue: #3B82F6;
-      --blue-soft: rgba(59, 130, 246, 0.14);
-      --blue-border: #1D4ED8;
-      --tab-hover: #1D2F50;
-      --btn-hover: #1D2F50;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --muted: #A3B3C9;
+      --border: #3C4D6B;
+      --divider: #2B3952;
+      --saffron: #FBBF24;
+      --saffron-soft: rgba(251, 191, 36, 0.16);
+      --saffron-ink: #FDE68A;
+      --blue: #38BDF8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --blue-border: #38BDF8;
+      --tab-hover: #2C3A54;
+      --btn-hover: #2C3A54;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -365,7 +366,7 @@
       .empty-grid { grid-template-columns: 1fr; }
     }
     .empty-mini {
-      background: var(--surface);
+      background: var(--surface-3, var(--surface));
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
@@ -488,20 +489,28 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
     .theme-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
       background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
+      color: #FDE047;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
-    .theme-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.26); transform: scale(1.06); }
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
@@ -529,11 +538,13 @@
           <div class="brand-sub">Multilingual Scam Awareness Studio • India</div>
         </div>
       </div>
-      <div class="helpline-bar">
-        <span class="helpline-chip">National Helpline: <strong>1930</strong></span>
-        <a class="helpline-chip" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>
-        <a class="helpline-chip" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener">Chakshu (Sanchar Saathi)</a>
-        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙 Dark</button>
+      <div class="header-right">
+        <div class="helpline-bar">
+          <span class="helpline-chip">National Helpline: <strong>1930</strong></span>
+          <a class="helpline-chip" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>
+          <a class="helpline-chip" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener">Chakshu (Sanchar Saathi)</a>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode"></button>
       </div>
     </div>
   </header>
@@ -962,7 +973,14 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       const btn = document.getElementById('theme-toggle');
-      if (btn) btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+      if (!btn) return;
+      if (theme === 'dark') {
+        btn.title = 'Switch to Light Mode';
+        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      } else {
+        btn.title = 'Switch to Dark Mode';
+        btn.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      }
     }
 
     function toggleTheme() {
