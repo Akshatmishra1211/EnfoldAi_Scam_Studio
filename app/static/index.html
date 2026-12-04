@@ -3,21 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SatarkAI by EnfoldAI — Scam Studio</title>
+  <title>SatarkAI by EnfoldAI — Scam Awareness Studio</title>
   <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
   <style>
     :root {
-      --bg: #FFFDF7;
+      --bg: #F3F6FA;
       --surface: #FFFFFF;
+      --navy: #0B1F3A;
+      --navy-2: #16325C;
       --ink: #0F172A;
       --muted: #475569;
       --border: #CBD5E1;
-      --accent: #D97706;
-      --accent-dark: #9A3412;
-      --safe: #1D4ED8;
-      --safe-bg: #EFF6FF;
-      --warn-bg: #FEF3C7;
-      --radius: 16px;
+      --saffron: #D97706;
+      --saffron-soft: #FEF3C7;
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --green: #15803D;
+      --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,65 +27,154 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .civic-strip {
+      height: 5px;
+      background: linear-gradient(90deg, #EA580C 0%, #EA580C 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #15803D 66.6%, #15803D 100%);
     }
     header {
-      background: #0F172A;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #FFFFFF;
-      padding: 18px 24px;
-      border-bottom: 4px solid var(--accent);
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 16px rgba(11, 31, 58, 0.14);
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand {
+    .brand-wrap {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 1.35rem;
+    }
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.32rem;
       font-weight: 900;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
     }
-    .brand-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #F59E0B;
-      display: inline-block;
+    .brand-sub {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      font-weight: 600;
     }
-    .helpline-pill {
-      background: #1E3A8A;
+    .helpline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .helpline-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
-      padding: 6px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      border: 2px solid #93C5FD;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      text-decoration: none;
     }
+    .helpline-chip strong { color: #FDE047; }
+    .helpline-chip:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .hero-banner {
+      max-width: 1220px;
+      width: 100%;
+      margin: 18px auto 0;
+      padding: 0 18px;
+    }
+    .hero-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--saffron);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .hero-card strong { color: var(--navy); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .trust-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--navy-2);
+      border: 1px solid #BFDBFE;
+    }
+
     main {
-      max-width: 1180px;
-      margin: 24px auto;
-      padding: 0 18px 48px;
+      max-width: 1220px;
+      width: 100%;
+      margin: 18px auto 36px;
+      padding: 0 18px;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 24px;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 22px;
       align-items: start;
+      flex: 1;
     }
-    @media (max-width: 920px) {
+    @media (max-width: 940px) {
       main { grid-template-columns: 1fr; }
     }
     .panel {
       background: var(--surface);
-      border: 2px solid var(--ink);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
-    h2 { font-size: 1.15rem; font-weight: 900; margin-bottom: 12px; }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    h2 { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -92,53 +183,73 @@
     }
     .tab-btn {
       padding: 8px 14px;
-      border: 2px solid var(--border);
-      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
       background: #F8FAFC;
       color: var(--ink);
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      transition: all 0.15s ease;
     }
+    .tab-btn:hover { border-color: var(--navy); background: #EFF6FF; }
     .tab-btn.active {
-      background: var(--ink);
+      background: var(--navy);
       color: #FFFFFF;
-      border-color: var(--ink);
+      border-color: var(--navy);
+    }
+    .presets-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
     }
     .presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 12px;
     }
     .preset-chip {
       font-size: 0.8rem;
-      padding: 5px 11px;
+      padding: 6px 11px;
       border-radius: 8px;
-      background: var(--warn-bg);
-      border: 1.5px solid var(--accent);
+      background: var(--saffron-soft);
+      border: 1px solid #F59E0B;
       color: #78350F;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
+    .preset-chip:hover { background: #FDE68A; transform: translateY(-1px); }
+
     textarea, input[type="url"], select {
       width: 100%;
-      padding: 12px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.96rem;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
       font-family: inherit;
       background: #FFFFFF;
       color: var(--ink);
+      transition: border-color 0.15s ease;
     }
-    textarea { min-height: 125px; resize: vertical; }
+    textarea:focus, input[type="url"]:focus, select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    textarea { min-height: 122px; resize: vertical; }
+
     .file-drop {
-      border: 2px dashed var(--accent);
+      border: 2px dashed var(--saffron);
       background: #FFFBEB;
       border-radius: 12px;
-      padding: 18px;
+      padding: 20px;
       text-align: center;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .row-2 {
       display: grid;
@@ -146,122 +257,194 @@
       gap: 12px;
       margin-top: 14px;
     }
+    @media (max-width: 520px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
     label.field-label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       font-weight: 800;
       margin-bottom: 5px;
-      color: var(--ink);
+      color: var(--navy);
     }
     .checks {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       margin-top: 14px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       background: #F8FAFC;
       border-radius: 10px;
-      border: 1.5px solid var(--border);
-      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      font-size: 0.87rem;
       font-weight: 700;
+    }
+    .checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
     }
     .primary-btn {
       width: 100%;
       margin-top: 16px;
       padding: 14px 20px;
       border: none;
-      border-radius: 12px;
-      background: var(--ink);
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
       color: #FFFFFF;
-      font-size: 1.05rem;
-      font-weight: 900;
+      font-size: 1rem;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 8px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
-    .primary-btn:hover { background: #1E293B; }
-    .primary-btn:disabled { opacity: 0.6; cursor: wait; }
-    .safety-box {
-      background: var(--safe-bg);
-      border: 2px solid var(--safe);
+    .primary-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+    .primary-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
+    .status-banner {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-2);
+      min-height: 20px;
+    }
+
+    .empty-box {
+      padding: 40px 18px;
+      text-align: center;
+      color: var(--muted);
+      background: #F8FAFC;
+      border: 1.5px dashed var(--border);
       border-radius: 12px;
-      padding: 14px;
+    }
+    .empty-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      text-align: left;
+    }
+    @media (max-width: 600px) {
+      .empty-grid { grid-template-columns: 1fr; }
+    }
+    .empty-mini {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .empty-mini strong { display: block; color: var(--navy); margin-bottom: 2px; }
+
+    .safety-box {
+      background: var(--blue-soft);
+      border: 1.5px solid #93C5FD;
+      border-left: 5px solid var(--blue);
+      border-radius: 12px;
+      padding: 15px;
       margin-bottom: 16px;
     }
     .badge {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 800;
       margin: 3px 4px 3px 0;
     }
     .badge-safe { background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; }
     .badge-warn { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+
     .preview-stage {
-      background: #F1F5F9;
-      border-radius: 14px;
+      background: #F8FAFC;
+      border-radius: 12px;
       padding: 16px;
       text-align: center;
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
     }
     video {
-      max-height: 440px;
+      max-height: 430px;
       max-width: 100%;
       border-radius: 12px;
       background: #000;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
     }
     .slide-img, .poster-img {
-      max-height: 440px;
+      max-height: 430px;
       max-width: 100%;
       border-radius: 10px;
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--navy);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .carousel-controls {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 12px;
     }
     .btn-sm {
       padding: 8px 14px;
-      border-radius: 10px;
-      border: 2px solid var(--ink);
+      border-radius: 9px;
+      border: 1.5px solid var(--navy);
       background: #FFFFFF;
-      color: var(--ink);
+      color: var(--navy);
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .btn-wa { background: #15803D; color: #FFFFFF; border-color: #14532D; }
+    .btn-sm:hover { background: #F1F5F9; }
+    .btn-wa { background: var(--green); color: #FFFFFF; border-color: #14532D; }
+    .btn-wa:hover { background: #166534; }
+
     .share-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #E2E8F0;
     }
     .hidden { display: none !important; }
-    .signs-list { margin: 8px 0 8px 18px; font-weight: 700; }
+    .signs-list { margin: 8px 0 8px 18px; font-weight: 700; font-size: 0.92rem; }
     .poster-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
-      margin-top: 10px;
+      margin-top: 6px;
     }
     .poster-card {
       background: #FFFFFF;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px;
+      padding: 10px;
       font-size: 0.82rem;
       font-weight: 800;
+    }
+    .evidence-box {
+      margin-top: 14px;
+      background: #FFFBEB;
+      border: 1.5px solid #F59E0B;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .evidence-box img {
+      max-height: 220px;
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
     }
     .record-row {
       margin-top: 10px;
@@ -270,23 +453,59 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+    footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 12px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
+  <div class="civic-strip"></div>
   <header>
     <div class="header-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>SatarkAI <span style="font-weight:600;color:#FBBF24;font-size:0.95rem;">by EnfoldAI</span></span>
+      <div class="brand-wrap">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 5.5V11.2C20 16.4 16.6 20.6 12 22C7.4 20.6 4 16.4 4 11.2V5.5L12 2Z" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-width="2"/>
+            <path d="M8.5 12.2L10.8 14.5L15.6 9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SatarkAI <span style="font-weight:700;color:#FDE047;font-size:0.95rem;">by EnfoldAI</span></div>
+          <div class="brand-sub">Multilingual Scam Awareness Studio • India</div>
+        </div>
       </div>
-      <div class="helpline-pill">Official Help Only: 1930 • cybercrime.gov.in • Chakshu</div>
+      <div class="helpline-bar">
+        <span class="helpline-chip">National Helpline: <strong>1930</strong></span>
+        <a class="helpline-chip" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>
+        <a class="helpline-chip" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener">Chakshu (Sanchar Saathi)</a>
+      </div>
     </div>
   </header>
+
+  <div class="hero-banner">
+    <div class="hero-card">
+      <div><strong>Turn any scam message, screenshot, or voice note</strong> into family-ready Reels, Carousels &amp; Print Posters in seconds.</div>
+      <div class="pill-row">
+        <span class="trust-pill">Auto PII &amp; QR Redaction</span>
+        <span class="trust-pill">6 Indian Languages</span>
+        <span class="trust-pill">Zero Manual Editing</span>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- LEFT: INPUT & CONTROLS -->
     <section class="panel">
-      <h2>1. Add a Scam or Story</h2>
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h2>Submit Scam Message, Screenshot, Audio, or Advisory</h2>
+      </div>
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-type="text" onclick="setInputType('text', this)">Text / Advisory</button>
         <button class="tab-btn" data-type="image" onclick="setInputType('image', this)">Screenshot / QR</button>
@@ -295,19 +514,20 @@
       </div>
 
       <div id="pane-text">
+        <div class="presets-label">Quick Test Scenarios</div>
         <div class="presets" id="preset-list"></div>
         <textarea id="input-text" placeholder="Paste an SMS, WhatsApp forward, victim story, fake job offer, or police/RBI advisory..."></textarea>
       </div>
 
       <div id="pane-url" class="hidden">
-        <label class="field-label" for="input-url">Article or Advisory URL</label>
+        <label class="field-label" for="input-url">Official Advisory or News Article URL</label>
         <input id="input-url" type="url" placeholder="https://..." />
       </div>
 
       <div id="pane-image" class="hidden">
         <div class="file-drop">
-          <p><strong>Upload SMS, WhatsApp, Fake Site, or QR Screenshot</strong></p>
-          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 10px;">QR codes & faces are automatically blurred for safety.</p>
+          <p><strong>Upload SMS, WhatsApp, Fake Website, or QR Screenshot</strong></p>
+          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 10px;">QR codes, faces, phone numbers &amp; UPI IDs are automatically blurred for safety.</p>
           <input id="input-image" type="file" accept="image/*" />
         </div>
       </div>
@@ -326,7 +546,7 @@
 
       <div class="row-2">
         <div>
-          <label class="field-label" for="lang-select">Language</label>
+          <label class="field-label" for="lang-select">Output Language</label>
           <select id="lang-select">
             <option value="hi">हिन्दी (Hindi)</option>
             <option value="en">English (India)</option>
@@ -349,34 +569,42 @@
 
       <div class="checks">
         <label><input type="checkbox" id="fmt-reel" checked /> A. Reel (9:16 Video)</label>
-        <label><input type="checkbox" id="fmt-carousel" checked /> B. Carousel (5-8 Slides)</label>
+        <label><input type="checkbox" id="fmt-carousel" checked /> B. Carousel (5–8 Slides)</label>
         <label><input type="checkbox" id="fmt-poster" checked /> C. Poster (Phone + A4 + B&amp;W)</label>
       </div>
 
       <button class="primary-btn" id="gen-btn" onclick="generateAll()">
-        Generate Safe Awareness Kit
+        Generate Official Awareness Kit
       </button>
-      <p id="status-msg" style="margin-top:10px;font-size:0.88rem;font-weight:700;color:var(--accent-dark);"></p>
+      <p id="status-msg" class="status-banner"></p>
     </section>
 
     <!-- RIGHT: RESULTS & 1-TAP SHARE -->
     <section class="panel" id="output-panel">
-      <h2>2. Generated Studio Kit</h2>
-      <div id="empty-state" style="padding:36px 12px;text-align:center;color:var(--muted);">
-        <p style="font-weight:800;font-size:1.05rem;">Zero manual editing. Built for family WhatsApp &amp; shop counters.</p>
-        <p style="margin-top:8px;font-size:0.9rem;">Pick a sample or upload any scam message, screenshot, or voice note on the left.</p>
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h2>Generated Awareness Kit &amp; Safety Audit</h2>
+      </div>
+      <div id="empty-state" class="empty-box">
+        <p style="font-weight:800;font-size:1.05rem;color:var(--navy);">Ready to create accessible warnings for WhatsApp &amp; print</p>
+        <p style="margin-top:6px;font-size:0.9rem;">Select a quick scenario or upload an image/voice note on the left, then click Generate.</p>
+        <div class="empty-grid">
+          <div class="empty-mini"><strong>A. Vertical Reel</strong>9:16 MP4 with neural voiceover &amp; synced captions.</div>
+          <div class="empty-mini"><strong>B. Swipe Carousel</strong>6–7 cards, max 12 words each, plus printable PDF.</div>
+          <div class="empty-mini"><strong>C. Static Poster</strong>Phone, A4 300 DPI &amp; Black-and-White shop print.</div>
+        </div>
       </div>
 
       <div id="result-view" class="hidden">
         <div class="safety-box">
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-            <strong id="res-scam-type" style="font-size:1.05rem;"></strong>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;">
+            <strong id="res-scam-type" style="font-size:1.06rem;color:var(--navy);"></strong>
             <span class="badge badge-safe" id="res-timing"></span>
           </div>
-          <p id="res-hook" style="font-weight:800;margin-top:6px;"></p>
+          <p id="res-hook" style="font-weight:800;margin-top:6px;color:#9A3412;"></p>
           <ul class="signs-list" id="res-signs"></ul>
-          <p style="font-size:0.86rem;"><strong>Targets:</strong> <span id="res-targets"></span></p>
-          <p style="font-size:0.86rem;margin-top:4px;"><strong>Official Help:</strong> <span id="res-official"></span></p>
+          <p style="font-size:0.86rem;"><strong>Targeted Audience:</strong> <span id="res-targets"></span></p>
+          <p style="font-size:0.86rem;margin-top:4px;"><strong>Official Action:</strong> <span id="res-official"></span></p>
           <div id="res-safety-badges" style="margin-top:8px;"></div>
         </div>
 
@@ -411,19 +639,24 @@
             <div class="poster-card">
               <div>Phone Status</div>
               <img id="poster-phone-img" class="poster-img" alt="Phone size poster" style="margin-top:6px;" />
-              <div style="margin-top:6px;"><a id="dl-poster-phone" class="btn-sm" download>PNG</a></div>
+              <div style="margin-top:8px;"><a id="dl-poster-phone" class="btn-sm" download>PNG</a></div>
             </div>
             <div class="poster-card">
               <div>A4 Print (300 DPI)</div>
               <img id="poster-a4-img" class="poster-img" alt="A4 color poster" style="margin-top:6px;" />
-              <div style="margin-top:6px;"><a id="dl-poster-a4pdf" class="btn-sm" download>Print PDF</a></div>
+              <div style="margin-top:8px;"><a id="dl-poster-a4pdf" class="btn-sm" download>Print PDF</a></div>
             </div>
             <div class="poster-card">
               <div>B&amp;W Shop Print</div>
               <img id="poster-bw-img" class="poster-img" alt="Black and white print poster" style="margin-top:6px;" />
-              <div style="margin-top:6px;"><a id="dl-poster-bw" class="btn-sm" download>B&amp;W PNG</a></div>
+              <div style="margin-top:8px;"><a id="dl-poster-bw" class="btn-sm" download>B&amp;W PNG</a></div>
             </div>
           </div>
+        </div>
+
+        <div id="evidence-wrap" class="evidence-box hidden">
+          <div style="font-size:0.84rem;font-weight:800;color:#78350F;">Sanitized Screenshot Preview (QR Codes, Faces &amp; PII Automatically Blurred)</div>
+          <img id="evidence-img" alt="Sanitized screenshot evidence preview" />
         </div>
 
         <div class="share-bar">
@@ -435,6 +668,10 @@
       </div>
     </section>
   </main>
+
+  <footer>
+    SatarkAI by EnfoldAI • All personal details stripped automatically • Official guidance only: 1930, cybercrime.gov.in, Chakshu (sancharsaathi.gov.in)
+  </footer>
 
   <script>
     let currentInputType = 'text';
@@ -536,7 +773,8 @@
       }
 
       btn.disabled = true;
-      status.textContent = 'Analyzing safely, generating voiceover, rendering Indic scripts...';
+      btn.textContent = 'Generating Safe Awareness Kit...';
+      status.textContent = 'Redacting personal data, synthesizing voiceover, rendering Indic scripts...';
       try {
         const res = await fetch('/api/generate', { method: 'POST', body: fd });
         if (!res.ok) {
@@ -546,11 +784,12 @@
         const data = await res.json();
         currentResult = data;
         renderResult(data);
-        status.textContent = 'Ready in ' + data.elapsed_seconds + 's!';
+        status.textContent = 'Awareness kit ready in ' + data.elapsed_seconds + 's.';
       } catch (e) {
         status.textContent = 'Error: ' + e.message;
       } finally {
         btn.disabled = false;
+        btn.textContent = 'Generate Official Awareness Kit';
       }
     }
 
@@ -605,6 +844,14 @@
       if (u.poster_a4_bw) {
         document.getElementById('poster-bw-img').src = u.poster_a4_bw;
         document.getElementById('dl-poster-bw').href = u.poster_a4_bw;
+      }
+
+      const evWrap = document.getElementById('evidence-wrap');
+      if (u.sanitized_evidence) {
+        document.getElementById('evidence-img').src = u.sanitized_evidence;
+        evWrap.classList.remove('hidden');
+      } else {
+        evWrap.classList.add('hidden');
       }
 
       document.getElementById('wa-share-link').href = 'https://wa.me/?text=' + encodeURIComponent(data.whatsapp_message);
