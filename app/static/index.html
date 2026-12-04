@@ -8,28 +8,59 @@
   <style>
     :root {
       --bg: #F3F6FA;
+      --bg-grad: radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.06), transparent 42%), radial-gradient(circle at 88% 12%, rgba(234, 88, 12, 0.06), transparent 40%);
       --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
       --navy: #0B1F3A;
       --navy-2: #16325C;
+      --heading: #0B1F3A;
       --ink: #0F172A;
       --muted: #475569;
       --border: #CBD5E1;
+      --divider: #E2E8F0;
       --saffron: #D97706;
       --saffron-soft: #FEF3C7;
+      --saffron-ink: #78350F;
       --blue: #1D4ED8;
       --blue-soft: #EFF6FF;
+      --blue-border: #93C5FD;
       --green: #15803D;
-      --radius: 14px;
+      --tab-hover: #EFF6FF;
+      --btn-hover: #F1F5F9;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
+    }
+    html[data-theme="dark"] {
+      --bg: #070E1A;
+      --bg-grad: radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14), transparent 45%), radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.10), transparent 42%);
+      --surface: #0F1A2E;
+      --surface-2: #15233D;
+      --heading: #F8FAFC;
+      --ink: #E2E8F0;
+      --muted: #94A3B8;
+      --border: #253859;
+      --divider: #1E2E4A;
+      --saffron: #F59E0B;
+      --saffron-soft: rgba(245, 158, 11, 0.15);
+      --saffron-ink: #FCD34D;
+      --blue: #3B82F6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --blue-border: #1D4ED8;
+      --tab-hover: #1D2F50;
+      --btn-hover: #1D2F50;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Nirmala UI', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
       color: var(--ink);
       line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .civic-strip {
       height: 5px;
@@ -107,19 +138,20 @@
       padding: 0 18px;
     }
     .hero-card {
-      background: #FFFFFF;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-left: 5px solid var(--saffron);
       border-radius: 12px;
-      padding: 12px 18px;
+      padding: 13px 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       font-size: 0.9rem;
+      box-shadow: var(--shadow);
     }
-    .hero-card strong { color: var(--navy); }
+    .hero-card strong { color: var(--heading); }
     .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .trust-pill {
       font-size: 0.76rem;
@@ -127,8 +159,8 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--blue-soft);
-      color: var(--navy-2);
-      border: 1px solid #BFDBFE;
+      color: var(--heading);
+      border: 1px solid var(--blue-border);
     }
 
     main {
@@ -149,8 +181,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      padding: 24px;
+      box-shadow: var(--shadow);
     }
     .step-header {
       display: flex;
@@ -158,13 +190,13 @@
       gap: 10px;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #E2E8F0;
+      border-bottom: 1px solid var(--divider);
     }
     .step-num {
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: var(--navy);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
       color: #FFFFFF;
       font-weight: 900;
       font-size: 0.9rem;
@@ -173,7 +205,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    h2 { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
+    h2 { font-size: 1.08rem; font-weight: 800; color: var(--heading); }
 
     .tabs {
       display: flex;
@@ -185,18 +217,18 @@
       padding: 8px 14px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
-      background: #F8FAFC;
+      background: var(--surface-2);
       color: var(--ink);
       font-weight: 700;
       cursor: pointer;
       font-size: 0.86rem;
       transition: all 0.15s ease;
     }
-    .tab-btn:hover { border-color: var(--navy); background: #EFF6FF; }
+    .tab-btn:hover { border-color: var(--blue); background: var(--tab-hover); }
     .tab-btn.active {
-      background: var(--navy);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
       color: #FFFFFF;
-      border-color: var(--navy);
+      border-color: var(--blue);
     }
     .presets-label {
       font-size: 0.78rem;
@@ -217,13 +249,13 @@
       padding: 6px 11px;
       border-radius: 8px;
       background: var(--saffron-soft);
-      border: 1px solid #F59E0B;
-      color: #78350F;
+      border: 1px solid var(--saffron);
+      color: var(--saffron-ink);
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
+      transition: transform 0.1s ease, filter 0.15s ease;
     }
-    .preset-chip:hover { background: #FDE68A; transform: translateY(-1px); }
+    .preset-chip:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
     textarea, input[type="url"], select {
       width: 100%;
@@ -232,20 +264,20 @@
       border-radius: 10px;
       font-size: 0.94rem;
       font-family: inherit;
-      background: #FFFFFF;
+      background: var(--surface-2);
       color: var(--ink);
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     textarea:focus, input[type="url"]:focus, select:focus {
       outline: none;
       border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
     }
     textarea { min-height: 122px; resize: vertical; }
 
     .file-drop {
       border: 2px dashed var(--saffron);
-      background: #FFFBEB;
+      background: var(--saffron-soft);
       border-radius: 12px;
       padding: 20px;
       text-align: center;
@@ -265,7 +297,7 @@
       font-size: 0.83rem;
       font-weight: 800;
       margin-bottom: 5px;
-      color: var(--navy);
+      color: var(--heading);
     }
     .checks {
       display: flex;
@@ -273,7 +305,7 @@
       gap: 14px;
       margin-top: 14px;
       padding: 11px 14px;
-      background: #F8FAFC;
+      background: var(--surface-2);
       border-radius: 10px;
       border: 1px solid var(--border);
       font-size: 0.87rem;
@@ -310,7 +342,7 @@
       margin-top: 10px;
       font-size: 0.86rem;
       font-weight: 700;
-      color: var(--navy-2);
+      color: var(--heading);
       min-height: 20px;
     }
 
@@ -318,7 +350,7 @@
       padding: 40px 18px;
       text-align: center;
       color: var(--muted);
-      background: #F8FAFC;
+      background: var(--surface-2);
       border: 1.5px dashed var(--border);
       border-radius: 12px;
     }
@@ -333,17 +365,19 @@
       .empty-grid { grid-template-columns: 1fr; }
     }
     .empty-mini {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 12px;
       font-size: 0.8rem;
+      transition: transform 0.15s ease;
     }
-    .empty-mini strong { display: block; color: var(--navy); margin-bottom: 2px; }
+    .empty-mini:hover { transform: translateY(-2px); }
+    .empty-mini strong { display: block; color: var(--heading); margin-bottom: 3px; }
 
     .safety-box {
       background: var(--blue-soft);
-      border: 1.5px solid #93C5FD;
+      border: 1.5px solid var(--blue-border);
       border-left: 5px solid var(--blue);
       border-radius: 12px;
       padding: 15px;
@@ -357,11 +391,11 @@
       font-weight: 800;
       margin: 3px 4px 3px 0;
     }
-    .badge-safe { background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; }
-    .badge-warn { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .badge-safe { background: var(--blue-soft); color: var(--heading); border: 1px solid var(--blue-border); }
+    .badge-warn { background: var(--saffron-soft); color: var(--saffron-ink); border: 1px solid var(--saffron); }
 
     .preview-stage {
-      background: #F8FAFC;
+      background: var(--surface-2);
       border-radius: 12px;
       padding: 16px;
       text-align: center;
@@ -392,9 +426,9 @@
     .btn-sm {
       padding: 8px 14px;
       border-radius: 9px;
-      border: 1.5px solid var(--navy);
-      background: #FFFFFF;
-      color: var(--navy);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--heading);
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
@@ -402,8 +436,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: background 0.15s ease;
     }
-    .btn-sm:hover { background: #F1F5F9; }
+    .btn-sm:hover { background: var(--btn-hover); }
     .btn-wa { background: var(--green); color: #FFFFFF; border-color: #14532D; }
     .btn-wa:hover { background: #166534; }
 
@@ -413,7 +448,7 @@
       gap: 9px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid #E2E8F0;
+      border-top: 1px solid var(--divider);
     }
     .hidden { display: none !important; }
     .signs-list { margin: 8px 0 8px 18px; font-weight: 700; font-size: 0.92rem; }
@@ -424,7 +459,7 @@
       margin-top: 6px;
     }
     .poster-card {
-      background: #FFFFFF;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
@@ -433,8 +468,8 @@
     }
     .evidence-box {
       margin-top: 14px;
-      background: #FFFBEB;
-      border: 1.5px solid #F59E0B;
+      background: var(--saffron-soft);
+      border: 1.5px solid var(--saffron);
       border-radius: 10px;
       padding: 12px;
       text-align: center;
@@ -453,8 +488,22 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.24); }
     footer {
-      background: #FFFFFF;
+      background: var(--surface);
       border-top: 1px solid var(--border);
       padding: 12px 24px;
       text-align: center;
@@ -484,6 +533,7 @@
         <span class="helpline-chip">National Helpline: <strong>1930</strong></span>
         <a class="helpline-chip" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>
         <a class="helpline-chip" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener">Chakshu (Sanchar Saathi)</a>
+        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙 Dark</button>
       </div>
     </div>
   </header>
@@ -586,22 +636,22 @@
         <h2>Generated Awareness Kit &amp; Safety Audit</h2>
       </div>
       <div id="empty-state" class="empty-box">
-        <p style="font-weight:800;font-size:1.05rem;color:var(--navy);">Ready to create accessible warnings for WhatsApp &amp; print</p>
+        <p style="font-weight:800;font-size:1.05rem;color:var(--heading);">Ready to create accessible warnings for WhatsApp &amp; print</p>
         <p style="margin-top:6px;font-size:0.9rem;">Select a quick scenario or upload an image/voice note on the left, then click Generate.</p>
         <div class="empty-grid">
-          <div class="empty-mini"><strong>A. Vertical Reel</strong>9:16 MP4 with neural voiceover &amp; synced captions.</div>
-          <div class="empty-mini"><strong>B. Swipe Carousel</strong>6–7 cards, max 12 words each, plus printable PDF.</div>
-          <div class="empty-mini"><strong>C. Static Poster</strong>Phone, A4 300 DPI &amp; Black-and-White shop print.</div>
+          <div class="empty-mini"><strong>🎬 A. Vertical Reel</strong>9:16 MP4 with neural voiceover &amp; synced captions.</div>
+          <div class="empty-mini"><strong>🖼️ B. Swipe Carousel</strong>6–7 cards, max 12 words each, plus printable PDF.</div>
+          <div class="empty-mini"><strong>🖨️ C. Static Poster</strong>Phone, A4 300 DPI &amp; Black-and-White shop print.</div>
         </div>
       </div>
 
       <div id="result-view" class="hidden">
         <div class="safety-box">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;">
-            <strong id="res-scam-type" style="font-size:1.06rem;color:var(--navy);"></strong>
+            <strong id="res-scam-type" style="font-size:1.06rem;color:var(--heading);"></strong>
             <span class="badge badge-safe" id="res-timing"></span>
           </div>
-          <p id="res-hook" style="font-weight:800;margin-top:6px;color:#9A3412;"></p>
+          <p id="res-hook" style="font-weight:800;margin-top:6px;color:var(--saffron);"></p>
           <ul class="signs-list" id="res-signs"></ul>
           <p style="font-size:0.86rem;"><strong>Targeted Audience:</strong> <span id="res-targets"></span></p>
           <p style="font-size:0.86rem;margin-top:4px;"><strong>Official Action:</strong> <span id="res-official"></span></p>
@@ -655,7 +705,7 @@
         </div>
 
         <div id="evidence-wrap" class="evidence-box hidden">
-          <div style="font-size:0.84rem;font-weight:800;color:#78350F;">Sanitized Screenshot Preview (QR Codes, Faces &amp; PII Automatically Blurred)</div>
+          <div style="font-size:0.84rem;font-weight:800;color:var(--saffron-ink);">Sanitized Screenshot Preview (QR Codes, Faces &amp; PII Automatically Blurred)</div>
           <img id="evidence-img" alt="Sanitized screenshot evidence preview" />
         </div>
 
@@ -909,6 +959,20 @@
       copyWhatsAppText();
     }
 
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    function toggleTheme() {
+      const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = curr === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('satarkai_theme', next);
+      applyTheme(next);
+    }
+
+    applyTheme(localStorage.getItem('satarkai_theme') || 'light');
     loadMeta();
   </script>
 </body>
