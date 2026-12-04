@@ -8,7 +8,7 @@ import tempfile
 from typing import List, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from app.i18n import AUDIENCES, SUPPORTED_LANGUAGES
@@ -176,6 +176,17 @@ def generate_endpoint(
         "whatsapp_message": manifest["whatsapp_message"],
         "urls": web_outputs,
     }
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> Response:
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        '<rect width="64" height="64" rx="14" fill="#0F172A"/>'
+        '<circle cx="32" cy="32" r="14" fill="#F59E0B"/>'
+        '</svg>'
+    )
+    return Response(content=svg, media_type="image/svg+xml")
 
 
 @app.get("/api/health")
