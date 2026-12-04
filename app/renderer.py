@@ -496,9 +496,11 @@ def render_carousel_and_posters(analysis: AnalysisResult, output_dir: str) -> Di
     alt_texts: List[Dict[str, str]] = []
 
     with sync_playwright() as p:
-        launch_kwargs = {"headless": True}
+        launch_kwargs: Dict = {"headless": True}
         if exe_path:
             launch_kwargs["executable_path"] = exe_path
+        elif os.name != "nt":
+            launch_kwargs["args"] = ["--no-sandbox", "--disable-dev-shm-usage"]
         browser = p.chromium.launch(**launch_kwargs)
 
         try:

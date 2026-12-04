@@ -346,9 +346,11 @@ def render_reel(analysis: AnalysisResult, output_dir: str) -> Dict:
     frame_paths: List[str] = []
     exe_path = find_browser_executable()
     with sync_playwright() as p:
-        launch_kwargs = {"headless": True}
+        launch_kwargs: Dict = {"headless": True}
         if exe_path:
             launch_kwargs["executable_path"] = exe_path
+        elif os.name != "nt":
+            launch_kwargs["args"] = ["--no-sandbox", "--disable-dev-shm-usage"]
         browser = p.chromium.launch(**launch_kwargs)
         try:
             page = browser.new_page(viewport={"width": 720, "height": 1280}, device_scale_factor=1)
