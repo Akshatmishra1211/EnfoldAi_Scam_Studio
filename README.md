@@ -8,6 +8,9 @@ SatarkAI Scam Studio turns any Indian scam message, screenshot, call recording/v
 
 Every generated asset carries the **SatarkAI • EnfoldAI** mark, uses pictures-first layouts with high contrast and non-color-only cues (icons, borders, shapes), keeps file sizes small for budget phones, and links **only to official sources**: `1930`, `cybercrime.gov.in`, and **Chakshu on Sanchar Saathi** (`sancharsaathi.gov.in`).
 
+<img width="617" height="684" alt="image" src="https://github.com/user-attachments/assets/7565a718-8f1a-4b1a-928c-4d096caab6ff" />
+
+
 ---
 
 ## Working Output Formats (All 3 Built)
