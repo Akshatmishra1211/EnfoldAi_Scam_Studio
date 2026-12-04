@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnfoldAI — Scam Studio</title>
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --accent: #D97706;
+      --accent-dark: #9A3412;
+      --safe: #1D4ED8;
+      --safe-bg: #EFF6FF;
+      --warn-bg: #FEF3C7;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nirmala UI', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #F59E0B;
+      display: inline-block;
+    }
+    .helpline-pill {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px solid #93C5FD;
+    }
+    main {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 18px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    h2 { font-size: 1.15rem; font-weight: 900; margin-bottom: 12px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      background: #F8FAFC;
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .preset-chip {
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--accent);
+      color: #78350F;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    textarea, input[type="url"], select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    textarea { min-height: 125px; resize: vertical; }
+    .file-drop {
+      border: 2px dashed var(--accent);
+      background: #FFFBEB;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .primary-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .primary-btn:hover { background: #1E293B; }
+    .primary-btn:disabled { opacity: 0.6; cursor: wait; }
+    .safety-box {
+      background: var(--safe-bg);
+      border: 2px solid var(--safe);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin: 3px 4px 3px 0;
+    }
+    .badge-safe { background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; }
+    .badge-warn { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .preview-stage {
+      background: #F1F5F9;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      border: 2px solid var(--border);
+    }
+    video {
+      max-height: 440px;
+      max-width: 100%;
+      border-radius: 12px;
+      background: #000;
+    }
+    .slide-img, .poster-img {
+      max-height: 440px;
+      max-width: 100%;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+    }
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-wa { background: #15803D; color: #FFFFFF; border-color: #14532D; }
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .hidden { display: none !important; }
+    .signs-list { margin: 8px 0 8px 18px; font-weight: 700; }
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .poster-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .record-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>EnfoldAI Scam Studio</span>
+      </div>
+      <div class="helpline-pill">Official Help Only: 1930 • cybercrime.gov.in • Chakshu</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: INPUT & CONTROLS -->
+    <section class="panel">
+      <h2>1. Add a Scam or Story</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-type="text" onclick="setInputType('text', this)">Text / Advisory</button>
+        <button class="tab-btn" data-type="image" onclick="setInputType('image', this)">Screenshot / QR</button>
+        <button class="tab-btn" data-type="audio" onclick="setInputType('audio', this)">Audio / Voice Note</button>
+        <button class="tab-btn" data-type="url" onclick="setInputType('url', this)">News / RBI URL</button>
+      </div>
+
+      <div id="pane-text">
+        <div class="presets" id="preset-list"></div>
+        <textarea id="input-text" placeholder="Paste an SMS, WhatsApp forward, victim story, fake job offer, or police/RBI advisory..."></textarea>
+      </div>
+
+      <div id="pane-url" class="hidden">
+        <label class="field-label" for="input-url">Article or Advisory URL</label>
+        <input id="input-url" type="url" placeholder="https://..." />
+      </div>
+
+      <div id="pane-image" class="hidden">
+        <div class="file-drop">
+          <p><strong>Upload SMS, WhatsApp, Fake Site, or QR Screenshot</strong></p>
+          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 10px;">QR codes & faces are automatically blurred for safety.</p>
+          <input id="input-image" type="file" accept="image/*" />
+        </div>
+      </div>
+
+      <div id="pane-audio" class="hidden">
+        <div class="file-drop">
+          <p><strong>Upload Call Recording or Record a Voice Note</strong></p>
+          <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 10px;">Supports .wav, .mp3, .ogg, .m4a, .webm</p>
+          <input id="input-audio" type="file" accept="audio/*" />
+          <div class="record-row">
+            <button type="button" class="btn-sm" id="rec-btn" onclick="toggleRecord()">Record Voice Note</button>
+            <span id="rec-status" style="font-size:0.82rem;font-weight:700;align-self:center;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label class="field-label" for="lang-select">Language</label>
+          <select id="lang-select">
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="en">English (India)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="aud-select">Target Audience</label>
+          <select id="aud-select">
+            <option value="family">Family WhatsApp Group</option>
+            <option value="seniors">Senior Citizens</option>
+            <option value="youth">Students &amp; Job Seekers</option>
+            <option value="merchants">Shopkeepers &amp; Merchants</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" id="fmt-reel" checked /> A. Reel (9:16 Video)</label>
+        <label><input type="checkbox" id="fmt-carousel" checked /> B. Carousel (5-8 Slides)</label>
+        <label><input type="checkbox" id="fmt-poster" checked /> C. Poster (Phone + A4 + B&amp;W)</label>
+      </div>
+
+      <button class="primary-btn" id="gen-btn" onclick="generateAll()">
+        Generate Safe Awareness Kit
+      </button>
+      <p id="status-msg" style="margin-top:10px;font-size:0.88rem;font-weight:700;color:var(--accent-dark);"></p>
+    </section>
+
+    <!-- RIGHT: RESULTS & 1-TAP SHARE -->
+    <section class="panel" id="output-panel">
+      <h2>2. Generated Studio Kit</h2>
+      <div id="empty-state" style="padding:36px 12px;text-align:center;color:var(--muted);">
+        <p style="font-weight:800;font-size:1.05rem;">Zero manual editing. Built for family WhatsApp &amp; shop counters.</p>
+        <p style="margin-top:8px;font-size:0.9rem;">Pick a sample or upload any scam message, screenshot, or voice note on the left.</p>
+      </div>
+
+      <div id="result-view" class="hidden">
+        <div class="safety-box">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <strong id="res-scam-type" style="font-size:1.05rem;"></strong>
+            <span class="badge badge-safe" id="res-timing"></span>
+          </div>
+          <p id="res-hook" style="font-weight:800;margin-top:6px;"></p>
+          <ul class="signs-list" id="res-signs"></ul>
+          <p style="font-size:0.86rem;"><strong>Targets:</strong> <span id="res-targets"></span></p>
+          <p style="font-size:0.86rem;margin-top:4px;"><strong>Official Help:</strong> <span id="res-official"></span></p>
+          <div id="res-safety-badges" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchOutTab('reel', this)">A. Reel Video</button>
+          <button class="tab-btn" onclick="switchOutTab('carousel', this)">B. Carousel Slides</button>
+          <button class="tab-btn" onclick="switchOutTab('poster', this)">C. Phone &amp; A4 Posters</button>
+        </div>
+
+        <div id="out-reel" class="preview-stage">
+          <video id="reel-video" controls playsinline></video>
+          <div class="carousel-controls">
+            <span class="badge badge-warn" id="reel-meta"></span>
+            <a id="dl-reel" class="btn-sm" download>Download MP4</a>
+            <a id="dl-srt" class="btn-sm" download>Captions (.SRT)</a>
+          </div>
+        </div>
+
+        <div id="out-carousel" class="preview-stage hidden">
+          <img id="carousel-img" class="slide-img" alt="Carousel slide preview" />
+          <div class="carousel-controls">
+            <button class="btn-sm" onclick="prevSlide()">◀ Prev</button>
+            <span id="slide-counter" style="font-weight:800;"></span>
+            <button class="btn-sm" onclick="nextSlide()">Next ▶</button>
+            <a id="dl-carousel-pdf" class="btn-sm" download>Download PDF</a>
+          </div>
+          <p id="slide-alt" style="font-size:0.82rem;color:var(--muted);margin-top:8px;"></p>
+        </div>
+
+        <div id="out-poster" class="preview-stage hidden">
+          <div class="poster-grid">
+            <div class="poster-card">
+              <div>Phone Status</div>
+              <img id="poster-phone-img" class="poster-img" alt="Phone size poster" style="margin-top:6px;" />
+              <div style="margin-top:6px;"><a id="dl-poster-phone" class="btn-sm" download>PNG</a></div>
+            </div>
+            <div class="poster-card">
+              <div>A4 Print (300 DPI)</div>
+              <img id="poster-a4-img" class="poster-img" alt="A4 color poster" style="margin-top:6px;" />
+              <div style="margin-top:6px;"><a id="dl-poster-a4pdf" class="btn-sm" download>Print PDF</a></div>
+            </div>
+            <div class="poster-card">
+              <div>B&amp;W Shop Print</div>
+              <img id="poster-bw-img" class="poster-img" alt="Black and white print poster" style="margin-top:6px;" />
+              <div style="margin-top:6px;"><a id="dl-poster-bw" class="btn-sm" download>B&amp;W PNG</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-bar">
+          <a id="wa-share-link" class="btn-sm btn-wa" target="_blank" rel="noopener">Share to WhatsApp</a>
+          <button class="btn-sm" onclick="nativeShareFiles()">1-Tap Share Files</button>
+          <button class="btn-sm" onclick="copyWhatsAppText()">Copy Warning Text</button>
+          <a id="dl-zip" class="btn-sm" download>Download Full Kit (ZIP)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentInputType = 'text';
+    let currentResult = null;
+    let slideIndex = 0;
+    let recordedBlob = null;
+    let mediaRecorder = null;
+    let recordChunks = [];
+
+    async function loadMeta() {
+      try {
+        const res = await fetch('/api/meta');
+        const data = await res.json();
+        const container = document.getElementById('preset-list');
+        data.presets.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-chip';
+          btn.textContent = p.title;
+          btn.onclick = () => {
+            document.getElementById('input-text').value = p.text;
+          };
+          container.appendChild(btn);
+        });
+      } catch (e) {}
+    }
+
+    function setInputType(type, el) {
+      currentInputType = type;
+      document.querySelectorAll('section.panel:first-child .tab-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      ['text', 'image', 'audio', 'url'].forEach(t => {
+        document.getElementById('pane-' + t).classList.toggle('hidden', t !== type);
+      });
+    }
+
+    function switchOutTab(tab, el) {
+      document.querySelectorAll('#result-view .tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      ['reel', 'carousel', 'poster'].forEach(t => {
+        document.getElementById('out-' + t).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    async function toggleRecord() {
+      const btn = document.getElementById('rec-btn');
+      const status = document.getElementById('rec-status');
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        btn.textContent = 'Record Voice Note';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => recordChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          recordedBlob = new Blob(recordChunks, { type: 'audio/webm' });
+          status.textContent = 'Voice note recorded (' + Math.round(recordedBlob.size / 1024) + ' KB)';
+          stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRecorder.start();
+        btn.textContent = 'Stop Recording';
+        status.textContent = 'Recording... speak clearly';
+      } catch (err) {
+        status.textContent = 'Mic permission unavailable; upload an audio file instead.';
+      }
+    }
+
+    async function generateAll() {
+      const btn = document.getElementById('gen-btn');
+      const status = document.getElementById('status-msg');
+      const fmts = [];
+      if (document.getElementById('fmt-reel').checked) fmts.push('reel');
+      if (document.getElementById('fmt-carousel').checked) fmts.push('carousel');
+      if (document.getElementById('fmt-poster').checked) fmts.push('poster');
+      if (!fmts.length) { status.textContent = 'Select at least one output format.'; return; }
+
+      const fd = new FormData();
+      fd.append('input_type', currentInputType);
+      fd.append('language', document.getElementById('lang-select').value);
+      fd.append('audience', document.getElementById('aud-select').value);
+      fd.append('formats', fmts.join(','));
+
+      if (currentInputType === 'text') {
+        fd.append('text', document.getElementById('input-text').value);
+      } else if (currentInputType === 'url') {
+        fd.append('text', document.getElementById('input-url').value);
+      } else if (currentInputType === 'image') {
+        const f = document.getElementById('input-image').files[0];
+        if (!f) { status.textContent = 'Please select a screenshot image.'; return; }
+        fd.append('file', f);
+      } else if (currentInputType === 'audio') {
+        const f = document.getElementById('input-audio').files[0];
+        if (f) fd.append('file', f);
+        else if (recordedBlob) fd.append('file', recordedBlob, 'voice_note.webm');
+        else { status.textContent = 'Upload an audio file or record a voice note.'; return; }
+      }
+
+      btn.disabled = true;
+      status.textContent = 'Analyzing safely, generating voiceover, rendering Indic scripts...';
+      try {
+        const res = await fetch('/api/generate', { method: 'POST', body: fd });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || 'Generation failed');
+        }
+        const data = await res.json();
+        currentResult = data;
+        renderResult(data);
+        status.textContent = 'Ready in ' + data.elapsed_seconds + 's!';
+      } catch (e) {
+        status.textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderResult(data) {
+      document.getElementById('empty-state').classList.add('hidden');
+      document.getElementById('result-view').classList.remove('hidden');
+
+      const a = data.analysis;
+      document.getElementById('res-scam-type').textContent = a.scam_type + ' (' + a.language_name + ')';
+      document.getElementById('res-timing').textContent = data.elapsed_seconds + 's • ' + a.audience_label;
+      document.getElementById('res-hook').textContent = a.hook;
+      document.getElementById('res-targets').textContent = a.targets;
+      document.getElementById('res-official').textContent = a.what_to_do;
+
+      const signsUl = document.getElementById('res-signs');
+      signsUl.innerHTML = '';
+      a.warning_signs.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        signsUl.appendChild(li);
+      });
+
+      const badges = document.getElementById('res-safety-badges');
+      badges.innerHTML = '';
+      a.safety_summary.forEach(item => {
+        const span = document.createElement('span');
+        span.className = 'badge badge-safe';
+        span.textContent = '✔ ' + item;
+        badges.appendChild(span);
+      });
+
+      const u = data.urls;
+      if (u.reel_mp4) {
+        document.getElementById('reel-video').src = u.reel_mp4;
+        document.getElementById('reel-meta').textContent = u.reel_duration_seconds + 's • ' + u.reel_size_kb + ' KB';
+        document.getElementById('dl-reel').href = u.reel_mp4;
+        document.getElementById('dl-srt').href = u.captions_srt;
+      }
+
+      slideIndex = 0;
+      updateSlidePreview();
+      if (u.carousel_pdf) document.getElementById('dl-carousel-pdf').href = u.carousel_pdf;
+
+      if (u.poster_phone) {
+        document.getElementById('poster-phone-img').src = u.poster_phone;
+        document.getElementById('dl-poster-phone').href = u.poster_phone;
+      }
+      if (u.poster_a4) {
+        document.getElementById('poster-a4-img').src = u.poster_a4;
+        document.getElementById('dl-poster-a4pdf').href = u.poster_a4_pdf;
+      }
+      if (u.poster_a4_bw) {
+        document.getElementById('poster-bw-img').src = u.poster_a4_bw;
+        document.getElementById('dl-poster-bw').href = u.poster_a4_bw;
+      }
+
+      document.getElementById('wa-share-link').href = 'https://wa.me/?text=' + encodeURIComponent(data.whatsapp_message);
+      document.getElementById('dl-zip').href = u.zip_bundle;
+    }
+
+    function updateSlidePreview() {
+      if (!currentResult || !currentResult.urls.carousel_slides.length) return;
+      const slides = currentResult.urls.carousel_slides;
+      const alts = currentResult.urls.alt_texts || [];
+      document.getElementById('carousel-img').src = slides[slideIndex];
+      document.getElementById('slide-counter').textContent = (slideIndex + 1) + ' / ' + slides.length;
+      if (alts[slideIndex]) {
+        document.getElementById('slide-alt').textContent =
+          'Word count: ' + alts[slideIndex].word_count + '/12 • Alt: ' + alts[slideIndex].alt_text;
+      }
+    }
+
+    function prevSlide() {
+      if (!currentResult) return;
+      const len = currentResult.urls.carousel_slides.length;
+      slideIndex = (slideIndex - 1 + len) % len;
+      updateSlidePreview();
+    }
+
+    function nextSlide() {
+      if (!currentResult) return;
+      const len = currentResult.urls.carousel_slides.length;
+      slideIndex = (slideIndex + 1) % len;
+      updateSlidePreview();
+    }
+
+    function copyWhatsAppText() {
+      if (!currentResult) return;
+      navigator.clipboard.writeText(currentResult.whatsapp_message);
+      document.getElementById('status-msg').textContent = 'Copied WhatsApp warning message!';
+    }
+
+    async function nativeShareFiles() {
+      if (!currentResult) return;
+      const targetUrl = currentResult.urls.poster_phone || currentResult.urls.reel_mp4;
+      if (navigator.share && targetUrl) {
+        try {
+          const resp = await fetch(targetUrl);
+          const blob = await resp.blob();
+          const file = new File([blob], targetUrl.endsWith('.mp4') ? 'enfoldai_reel.mp4' : 'enfoldai_poster.png', { type: blob.type });
+          await navigator.share({
+            title: currentResult.analysis.scam_type,
+            text: currentResult.whatsapp_message,
+            files: [file],
+          });
+          return;
+        } catch (e) {}
+      }
+      copyWhatsAppText();
+    }
+
+    loadMeta();
+  </script>
+</body>
+</html>

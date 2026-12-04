@@ -1,0 +1,122 @@
+{
+  "job_id": "03_courier_voice_en_seniors",
+  "output_dir": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors",
+  "elapsed_seconds": 16.87,
+  "analysis": {
+    "input_type": "audio",
+    "scam_key": "courier_parcel",
+    "scam_type": "Fake Courier & Customs Parcel Scam",
+    "hook": "Never ordered a parcel? Hang up immediately!",
+    "warning_signs": [
+      "Automated IVR call about a seized parcel",
+      "Claim that drugs or fake passports carry your ID",
+      "Transfer to fake police demanding clearance fees"
+    ],
+    "targets": "Working adults, travellers, and senior citizens",
+    "what_to_do": "Call 1930 immediately. Report at cybercrime.gov.in & Chakshu (sancharsaathi.gov.in).",
+    "official_short": "Call 1930 • cybercrime.gov.in • Chakshu",
+    "language": "en",
+    "language_name": "English",
+    "audience": "seniors",
+    "audience_label": "Senior Citizens",
+    "reel_lines": [
+      "Stop! Got a call saying your FedEx parcel has illegal drugs? It's fake!",
+      "Automated calls use your name to trigger sudden panic.",
+      "Then a fake officer demands money to clear your record.",
+      "Customs never clears criminal cases over phone payments.",
+      "Disconnect now. Report at 1930, cybercrime.gov.in and Chakshu."
+    ],
+    "carousel_slides": [
+      "Fake seized parcel call? Hang up!",
+      "Targeted: working adults and senior citizens",
+      "Red flag: sudden call about seized courier",
+      "Red flag: claim of illegal items on ID",
+      "Red flag: clearance fee demanded over phone",
+      "Hang up. Call 1930, cybercrime.gov.in, Chakshu.",
+      "Pause. Call family before paying."
+    ],
+    "icon": "package_alert",
+    "nudge": "Pause. Call family before paying.",
+    "extracted_preview": "hello this is Fedex Courier security desk a parcel with illegal drugs was seized at Mumbai customs using your Aadhaar number stay on the call and transfer money for police clearance",
+    "safety_summary": [
+      "No exposed PII or live links detected; safety guards active"
+    ],
+    "defanged_urls": [],
+    "redactions": [],
+    "qr_codes_blurred": 0,
+    "faces_blurred": 0,
+    "ai_mode": "built-in-engine",
+    "detected_signals": [
+      "fedex",
+      "courier",
+      "parcel",
+      "customs",
+      "drugs"
+    ]
+  },
+  "whatsapp_message": "⚠️ *SCAM ALERT: Fake Courier & Customs Parcel Scam*\n\n*Never ordered a parcel? Hang up immediately!*\n\n*3 WARNING SIGNS:*\n• Automated IVR call about a seized parcel\n• Claim that drugs or fake passports carry your ID\n• Transfer to fake police demanding clearance fees\n\n✅ *OFFICIAL HELP:*\nCall 1930 immediately. Report at cybercrime.gov.in & Chakshu (sancharsaathi.gov.in).\n\n_Pause. Call family before paying._\n— *EnfoldAI*",
+  "outputs": {
+    "reel_mp4": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\reel\\reel.mp4",
+    "reel_duration_seconds": 29.6,
+    "reel_size_kb": 458.7,
+    "captions_srt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\reel\\captions.srt",
+    "reel_alt_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\reel\\alt_text.txt",
+    "carousel_slides": [
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\slide_01.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\slide_02.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\slide_03.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\slide_04.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\slide_05.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\slide_06.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\slide_07.png"
+    ],
+    "carousel_pdf": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\carousel.pdf",
+    "carousel_alt_json": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\carousel\\alt_text.json",
+    "alt_texts": [
+      {
+        "file": "slide_01.png",
+        "alt_text": "EnfoldAI Fake Courier & Customs Parcel Scam slide 1 of 7: Fake seized parcel call? Hang up!",
+        "word_count": 6
+      },
+      {
+        "file": "slide_02.png",
+        "alt_text": "EnfoldAI Fake Courier & Customs Parcel Scam slide 2 of 7: Targeted: working adults and senior citizens",
+        "word_count": 6
+      },
+      {
+        "file": "slide_03.png",
+        "alt_text": "EnfoldAI Fake Courier & Customs Parcel Scam slide 3 of 7: Red flag: sudden call about seized courier",
+        "word_count": 7
+      },
+      {
+        "file": "slide_04.png",
+        "alt_text": "EnfoldAI Fake Courier & Customs Parcel Scam slide 4 of 7: Red flag: claim of illegal items on ID",
+        "word_count": 8
+      },
+      {
+        "file": "slide_05.png",
+        "alt_text": "EnfoldAI Fake Courier & Customs Parcel Scam slide 5 of 7: Red flag: clearance fee demanded over phone",
+        "word_count": 7
+      },
+      {
+        "file": "slide_06.png",
+        "alt_text": "EnfoldAI Fake Courier & Customs Parcel Scam slide 6 of 7: Hang up. Call 1930, cybercrime.gov.in, Chakshu.",
+        "word_count": 6
+      },
+      {
+        "file": "slide_07.png",
+        "alt_text": "EnfoldAI Fake Courier & Customs Parcel Scam slide 7 of 7: Pause. Call family before paying.",
+        "word_count": 5
+      }
+    ],
+    "poster_phone": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\poster\\poster_phone.png",
+    "poster_a4": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\poster\\poster_a4.png",
+    "poster_a4_bw": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\poster\\poster_a4_bw.png",
+    "poster_a4_pdf": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\poster\\poster_a4.pdf",
+    "poster_alt_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\poster\\alt_text.txt",
+    "poster_alt": "EnfoldAI Scam Awareness Poster (English, Senior Citizens). Title: Fake Courier & Customs Parcel Scam. Hook: Never ordered a parcel? Hang up immediately!. Targets: Working adults, travellers, and senior citizens. Warning signs: Automated IVR call about a seized parcel; Claim that drugs or fake passports carry your ID; Transfer to fake police demanding clearance fees. Official help: Call 1930 immediately. Report at cybercrime.gov.in & Chakshu (sancharsaathi.gov.in).",
+    "sanitized_evidence": null,
+    "whatsapp_share_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\whatsapp_share.txt",
+    "zip_bundle": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\03_courier_voice_en_seniors\\enfoldai_scam_kit.zip"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "job_id": "04_fake_kyc_sms_mr_youth",
+  "output_dir": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth",
+  "elapsed_seconds": 15.39,
+  "analysis": {
+    "input_type": "text",
+    "scam_key": "kyc_apk",
+    "scam_type": "बनावट KYC आणि APK फसवणूक",
+    "hook": "एक बनावट KYC लिंक खाते रिकामे करते!",
+    "warning_signs": [
+      "आज रात्री खाते किंवा वीज बंद होण्याची धमकी",
+      "व्हॉट्सअॅपवर अनोळखी लिंक किंवा .apk फाइल",
+      "स्क्रीन-शेअर अॅप किंवा OTP मागणे"
+    ],
+    "targets": "बँक ग्राहक आणि वीज बिल भरणारे नागरिक",
+    "what_to_do": "तात्काळ 1930 वर कॉल करा. cybercrime.gov.in आणि संचार साथी चक्षूवर तक्रार करा.",
+    "official_short": "1930 वर कॉल • cybercrime.gov.in • चक्षू",
+    "language": "mr",
+    "language_name": "मराठी",
+    "audience": "youth",
+    "audience_label": "विद्यार्थी आणि नोकरी शोधणारे",
+    "reel_lines": [
+      "सावधान! आज रात्री वीज किंवा खाते बंद होण्याचा मेसेज फसवा आहे!",
+      "कोणतीही बँक व्हॉट्सअॅपवर APK फाइल पाठवत नाही.",
+      "अनोळखी अॅप इंस्टॉल केल्यास तुमचा OTP चोरीला जातो.",
+      "नेहमी अधिकृत बँक अॅपमधूनच खात्री करा.",
+      "लिंक उघडू नका. 1930, cybercrime.gov.in आणि चक्षूवर तक्रार करा."
+    ],
+    "carousel_slides": [
+      "बनावट KYC लिंक खाते रिकामे करते!",
+      "लक्ष्य: बँक ग्राहक आणि वीज ग्राहक",
+      "धोका: आज रात्री बंद होण्याची भीती",
+      "धोका: अनोळखी लिंक किंवा .apk फाइल",
+      "धोका: स्क्रीन-शेअर अॅप किंवा OTP मागणी",
+      "लिंक टाळा. 1930, cybercrime.gov.in, चक्षू.",
+      "खऱ्या नोकरीत पैसे मागत नाहीत."
+    ],
+    "icon": "apk_shield",
+    "nudge": "खऱ्या नोकरीत पैसे मागत नाहीत.",
+    "extracted_preview": "URGENT SMS: Dear [NAME REMOVED], your SBI account [ACCOUNT REMOVED] will be blocked tonight! Update KYC immediately at hxxp://fake-sbi[.]in/kyc or download SBI_Update.apk. Helpdesk: [PHONE REMOVED].",
+    "safety_summary": [
+      "Removed 3 personal identifier(s)",
+      "Disabled 1 link(s)"
+    ],
+    "defanged_urls": [
+      "hxxp://fake-sbi[.]in/kyc"
+    ],
+    "redactions": [
+      "PHONE",
+      "ACCOUNT_NUMBER",
+      "NAME"
+    ],
+    "qr_codes_blurred": 0,
+    "faces_blurred": 0,
+    "ai_mode": "built-in-engine",
+    "detected_signals": [
+      "kyc",
+      "apk",
+      "sbi",
+      "Suspicious link disabled"
+    ]
+  },
+  "whatsapp_message": "⚠️ *सावधान • फसवणूक इशारा: बनावट KYC आणि APK फसवणूक*\n\n*एक बनावट KYC लिंक खाते रिकामे करते!*\n\n*3 धोक्याची चिन्हे:*\n• आज रात्री खाते किंवा वीज बंद होण्याची धमकी\n• व्हॉट्सअॅपवर अनोळखी लिंक किंवा .apk फाइल\n• स्क्रीन-शेअर अॅप किंवा OTP मागणे\n\n✅ *तात्काळ काय करावे:*\nतात्काळ 1930 वर कॉल करा. cybercrime.gov.in आणि संचार साथी चक्षूवर तक्रार करा.\n\n_खऱ्या नोकरीत पैसे मागत नाहीत._\n— *EnfoldAI*",
+  "outputs": {
+    "reel_mp4": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\reel\\reel.mp4",
+    "reel_duration_seconds": 29.7,
+    "reel_size_kb": 459.2,
+    "captions_srt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\reel\\captions.srt",
+    "reel_alt_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\reel\\alt_text.txt",
+    "carousel_slides": [
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\slide_01.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\slide_02.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\slide_03.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\slide_04.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\slide_05.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\slide_06.png",
+      "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\slide_07.png"
+    ],
+    "carousel_pdf": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\carousel.pdf",
+    "carousel_alt_json": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\carousel\\alt_text.json",
+    "alt_texts": [
+      {
+        "file": "slide_01.png",
+        "alt_text": "EnfoldAI बनावट KYC आणि APK फसवणूक slide 1 of 7: बनावट KYC लिंक खाते रिकामे करते!",
+        "word_count": 6
+      },
+      {
+        "file": "slide_02.png",
+        "alt_text": "EnfoldAI बनावट KYC आणि APK फसवणूक slide 2 of 7: लक्ष्य: बँक ग्राहक आणि वीज ग्राहक",
+        "word_count": 6
+      },
+      {
+        "file": "slide_03.png",
+        "alt_text": "EnfoldAI बनावट KYC आणि APK फसवणूक slide 3 of 7: धोका: आज रात्री बंद होण्याची भीती",
+        "word_count": 6
+      },
+      {
+        "file": "slide_04.png",
+        "alt_text": "EnfoldAI बनावट KYC आणि APK फसवणूक slide 4 of 7: धोका: अनोळखी लिंक किंवा .apk फाइल",
+        "word_count": 6
+      },
+      {
+        "file": "slide_05.png",
+        "alt_text": "EnfoldAI बनावट KYC आणि APK फसवणूक slide 5 of 7: धोका: स्क्रीन-शेअर अॅप किंवा OTP मागणी",
+        "word_count": 6
+      },
+      {
+        "file": "slide_06.png",
+        "alt_text": "EnfoldAI बनावट KYC आणि APK फसवणूक slide 6 of 7: लिंक टाळा. 1930, cybercrime.gov.in, चक्षू.",
+        "word_count": 5
+      },
+      {
+        "file": "slide_07.png",
+        "alt_text": "EnfoldAI बनावट KYC आणि APK फसवणूक slide 7 of 7: खऱ्या नोकरीत पैसे मागत नाहीत.",
+        "word_count": 5
+      }
+    ],
+    "poster_phone": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\poster\\poster_phone.png",
+    "poster_a4": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\poster\\poster_a4.png",
+    "poster_a4_bw": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\poster\\poster_a4_bw.png",
+    "poster_a4_pdf": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\poster\\poster_a4.pdf",
+    "poster_alt_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\poster\\alt_text.txt",
+    "poster_alt": "EnfoldAI Scam Awareness Poster (मराठी, विद्यार्थी आणि नोकरी शोधणारे). Title: बनावट KYC आणि APK फसवणूक. Hook: एक बनावट KYC लिंक खाते रिकामे करते!. Targets: बँक ग्राहक आणि वीज बिल भरणारे नागरिक. Warning signs: आज रात्री खाते किंवा वीज बंद होण्याची धमकी; व्हॉट्सअॅपवर अनोळखी लिंक किंवा .apk फाइल; स्क्रीन-शेअर अॅप किंवा OTP मागणे. Official help: तात्काळ 1930 वर कॉल करा. cybercrime.gov.in आणि संचार साथी चक्षूवर तक्रार करा.",
+    "sanitized_evidence": null,
+    "whatsapp_share_txt": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\whatsapp_share.txt",
+    "zip_bundle": "C:\\Users\\akhil\\Desktop\\EnfoldAI\\samples\\04_fake_kyc_sms_mr_youth\\enfoldai_scam_kit.zip"
+  }
+}
