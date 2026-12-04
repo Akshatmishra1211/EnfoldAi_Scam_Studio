@@ -1,6 +1,8 @@
-# SatarkAI — Scam Studio
+# SatarkAI by EnfoldAI — Scam Studio
 
 **Make the warning travel as fast as the scam.**
+
+**Live Hosted Studio:** https://enfoldai-scam-studio.onrender.com/
 
 SatarkAI Scam Studio turns any Indian scam message, screenshot, call recording/voice note, news article, or police/RBI advisory into **shareable, accessible scam warnings** in **Hindi, English, Tamil, Telugu, Marathi, and Bengali** — with **zero manual editing**.
 
